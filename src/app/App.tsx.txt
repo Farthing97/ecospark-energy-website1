@@ -1,0 +1,391 @@
+import { Sun, Zap, Home, BadgeCheck, Phone, Mail, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+
+export default function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    service: 'Solar Panel Installation',
+    message: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = `Quote Request: ${formData.service}`;
+    const body = `Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0AEmail: ${formData.email}%0D%0AService: ${formData.service}%0D%0A%0D%0A${formData.message}`;
+    window.location.href = `mailto:Spencer@ecosparkltd.co.uk,Josh@ecosparkltd.co.uk?subject=${encodeURIComponent(subject)}&body=${body}`;
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const QuoteForm = () => (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="grid md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-gray-700 mb-2">Full Name</label>
+          <input type="text" name="name" value={formData.name} onChange={handleChange} required
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all"
+            placeholder="John Smith" />
+        </div>
+        <div>
+          <label className="block text-gray-700 mb-2">Phone Number</label>
+          <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all"
+            placeholder="07XXX XXXXXX" />
+        </div>
+      </div>
+      <div>
+        <label className="block text-gray-700 mb-2">Email Address</label>
+        <input type="email" name="email" value={formData.email} onChange={handleChange} required
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all"
+          placeholder="john@example.com" />
+      </div>
+      <div>
+        <label className="block text-gray-700 mb-2">Service Required</label>
+        <select name="service" value={formData.service} onChange={handleChange}
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all">
+          <option>Solar Panel Installation</option>
+          <option>Electrical Installation</option>
+          <option>EV Charger Installation</option>
+          <option>Maintenance & Repairs</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label className="block text-gray-700 mb-2">Your Message</label>
+        <textarea name="message" value={formData.message} onChange={handleChange} rows={4}
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all"
+          placeholder="Tell us about your project..." />
+      </div>
+      <button type="submit"
+        className="w-full bg-cyan-500 text-white py-4 rounded-lg hover:bg-cyan-600 transition-colors font-bold text-lg">
+        Send Enquiry
+      </button>
+    </form>
+  );
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Quote Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-4" onClick={() => setIsModalOpen(false)}>
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="sticky top-0 bg-white border-b border-gray-200 px-8 py-6 flex justify-between items-center">
+              <h3 className="text-2xl font-bold text-gray-900">Request a Free Quote</h3>
+              <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-gray-600 transition-colors">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div className="p-8"><QuoteForm /></div>
+          </div>
+        </div>
+      )}
+
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+          <img src="/logo.jpg" alt="Ecospark Energy Services" className="h-20 w-auto" />
+          <nav className="hidden md:flex gap-8">
+            <a href="#services" className="text-gray-700 hover:text-cyan-600 transition-colors">Services</a>
+            <a href="#about" className="text-gray-700 hover:text-cyan-600 transition-colors">About</a>
+            <a href="#contact" className="text-gray-700 hover:text-cyan-600 transition-colors">Contact</a>
+          </nav>
+          <button onClick={() => setIsModalOpen(true)} className="bg-cyan-500 text-white px-6 py-2 rounded-lg hover:bg-cyan-600 transition-colors">
+            Get Quote
+          </button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative pt-32 pb-20 bg-gradient-to-br from-cyan-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-5xl font-bold text-gray-900 mb-6">
+                Powering the UK with <span className="text-cyan-600">Clean Energy</span>
+              </h1>
+              <p className="text-xl text-gray-700 mb-8">
+                Professional solar panel and electrical installation services nationwide. Based in Essex, covering all of the UK.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <button onClick={() => setIsModalOpen(true)}
+                  className="bg-cyan-500 text-white px-8 py-3 rounded-lg hover:bg-cyan-600 transition-colors flex items-center gap-2">
+                  Free Consultation <ArrowRight className="w-5 h-5" />
+                </button>
+                <a href="tel:07568098951" className="border-2 border-cyan-500 text-cyan-600 px-8 py-3 rounded-lg hover:bg-cyan-50 transition-colors">
+                  Call Now
+                </a>
+              </div>
+              <div className="mt-8 flex gap-8">
+                <div><p className="text-3xl font-bold text-cyan-600">500+</p><p className="text-gray-600">Installations</p></div>
+                <div><p className="text-3xl font-bold text-cyan-600">15+</p><p className="text-gray-600">Years Experience</p></div>
+                <div><p className="text-3xl font-bold text-cyan-600">100%</p><p className="text-gray-600">Satisfaction</p></div>
+              </div>
+            </div>
+            <div className="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+              <img src="/hero.jpg" alt="Solar installation by Ecospark" className="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+            <p className="text-xl text-gray-600">Comprehensive renewable energy and electrical solutions</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { icon: <Sun className="w-8 h-8 text-white" />, bg: 'bg-cyan-500', card: 'from-cyan-50 to-blue-50', title: 'Solar Panel Installation',
+                desc: 'High-efficiency solar PV systems designed to maximise your energy savings. MCS certified with premium panels and inverters.',
+                items: ['Residential & Commercial Systems', 'Battery Storage Solutions', 'Smart Energy Management'], tick: 'text-cyan-600' },
+              { icon: <Zap className="w-8 h-8 text-white" />, bg: 'bg-blue-600', card: 'from-blue-50 to-indigo-50', title: 'Electrical Installation',
+                desc: 'Fully qualified electricians for homes and businesses throughout Essex and beyond. NAPIT approved and Part P certified.',
+                items: ['Rewiring & New Installations', 'EV Charger Installation', 'Fault Finding & Repairs'], tick: 'text-blue-600' },
+              { icon: <Home className="w-8 h-8 text-white" />, bg: 'bg-green-600', card: 'from-green-50 to-emerald-50', title: 'Maintenance & Support',
+                desc: 'Keep your systems at peak performance with our maintenance packages and responsive support services.',
+                items: ['Annual Servicing Plans', 'Performance Monitoring', 'Extended Warranties'], tick: 'text-green-600' },
+            ].map(s => (
+              <div key={s.title} className={`bg-gradient-to-br ${s.card} p-8 rounded-2xl hover:shadow-xl transition-all`}>
+                <div className={`w-16 h-16 ${s.bg} rounded-full flex items-center justify-center mb-6`}>{s.icon}</div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">{s.title}</h3>
+                <p className="text-gray-700 mb-4">{s.desc}</p>
+                <ul className="space-y-2">
+                  {s.items.map(item => (
+                    <li key={item} className="flex items-start gap-2">
+                      <BadgeCheck className={`w-5 h-5 ${s.tick} mt-0.5 flex-shrink-0`} />
+                      <span className="text-gray-700">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="py-20 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Your Trusted Solar Partners Across the UK</h2>
+            <p className="text-xl text-gray-700 max-w-4xl mx-auto">
+              A small, family-style partnership founded in Essex with a big mission: making solar energy simple, affordable, and accessible for homes and businesses across the country.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 mb-16 items-center">
+            <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
+              <img src="/hero.jpg" alt="Ecospark solar installation" className="w-full h-full object-cover" />
+            </div>
+            <div>
+              <h3 className="text-3xl font-bold text-gray-900 mb-4">Our Story</h3>
+              <p className="text-lg text-gray-700 mb-6">
+                We are a two-person partnership with over 15 years of hands-on experience in renewable energy. What started as a local Essex business helping neighbours cut their energy bills has grown into a trusted nationwide installer — while staying true to our roots in quality, honesty, and personal service.
+              </p>
+              <div className="bg-cyan-50 border-l-4 border-cyan-500 p-6 rounded-r-lg">
+                <h4 className="font-bold text-gray-900 mb-2">Who We Are</h4>
+                <p className="text-gray-700">
+                  We are <strong>Josh Farthing</strong> and <strong>Spencer Huffey</strong>, the founders and hands-on owners of Ecospark. Between us, we bring expertise in electrical engineering, project management, and customer-focused service to every installation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl p-8 md:p-12 shadow-lg mb-16">
+            <h3 className="text-3xl font-bold text-gray-900 mb-6 text-center">Why We're Different</h3>
+            <p className="text-lg text-gray-700 mb-8 text-center max-w-3xl mx-auto">
+              Unlike large national corporations, we personally oversee every project from initial survey to final handover. You'll deal directly with the owners — no endless call centres or sales teams.
+            </p>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 className="text-2xl font-bold text-gray-900 mb-4">Our Approach</h4>
+                <ul className="space-y-3">
+                  {[
+                    'High-quality systems designed for real UK conditions',
+                    'End-to-end service — from free site surveys to installation and ongoing support',
+                    'Transparent pricing with no hidden costs',
+                    'Latest technology: solar PV, battery storage, hybrid inverters, and EV chargers',
+                  ].map(item => (
+                    <li key={item} className="flex items-start gap-3">
+                      <BadgeCheck className="w-6 h-6 text-cyan-600 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-2xl font-bold text-gray-900 mb-4">Why Choose Us</h4>
+                <ul className="space-y-4">
+                  {[
+                    { title: 'Local knowledge, national reach', desc: 'Based in Essex, proud to install across England, Scotland, and Wales' },
+                    { title: 'Fully accredited', desc: 'MCS certified, NAPIT Approved, Trustmark registered, IWA Member' },
+                    { title: 'Real warranties', desc: 'Up to 25-30 years on panels, 10+ years on batteries and inverters, plus workmanship guarantees' },
+                    { title: 'Personal commitment', desc: 'As a small partnership, your satisfaction is personal to us. We stand by every installation' },
+                  ].map(item => (
+                    <li key={item.title} className="flex items-start gap-3">
+                      <div className="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <BadgeCheck className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-gray-900">{item.title}</h5>
+                        <p className="text-gray-700 text-sm">{item.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl p-8 md:p-12 text-white text-center">
+            <h3 className="text-3xl font-bold mb-4">Our Promise</h3>
+            <p className="text-xl text-cyan-50 mb-6 max-w-3xl mx-auto">
+              We're not here to sell you the biggest system. We're here to help you choose the right one for your property, budget, and energy goals.
+            </p>
+            <button onClick={() => setIsModalOpen(true)}
+              className="bg-white text-cyan-600 px-8 py-4 rounded-lg hover:bg-gray-50 transition-colors font-bold text-lg">
+              Get Your Free Survey & Quote
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">The Benefits of Solar Energy</h2>
+            <p className="text-xl text-gray-600">Make the switch to renewable energy and start saving today</p>
+          </div>
+          <div className="grid md:grid-cols-4 gap-8">
+            {[
+              { emoji: '💷', title: 'Save Money', desc: 'Reduce electricity bills by up to 70% with solar power generation', grad: 'from-cyan-400 to-blue-500' },
+              { emoji: '🌍', title: 'Help the Planet', desc: 'Cut your carbon footprint and contribute to a greener future', grad: 'from-green-400 to-emerald-500' },
+              { emoji: '📈', title: 'Increase Property Value', desc: 'Homes with solar panels sell faster and for higher prices', grad: 'from-blue-400 to-indigo-500' },
+              { emoji: '⚡', title: 'Energy Independence', desc: 'Generate your own clean power and reduce grid reliance', grad: 'from-purple-400 to-pink-500' },
+            ].map(b => (
+              <div key={b.title} className="text-center">
+                <div className={`w-20 h-20 bg-gradient-to-br ${b.grad} rounded-full flex items-center justify-center mx-auto mb-4`}>
+                  <span className="text-3xl">{b.emoji}</span>
+                </div>
+                <h3 className="font-bold text-gray-900 mb-2">{b.title}</h3>
+                <p className="text-gray-600">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-gradient-to-br from-cyan-500 to-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold text-white mb-6">Ready to Make the Switch?</h2>
+          <p className="text-xl text-cyan-50 mb-8">
+            Get a free, no-obligation quote for your solar or electrical project.
+          </p>
+          <button onClick={() => setIsModalOpen(true)}
+            className="inline-block bg-white text-cyan-600 px-8 py-4 rounded-lg hover:bg-gray-50 transition-colors font-bold text-lg">
+            Request Your Free Consultation
+          </button>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+            <p className="text-xl text-gray-600">Based in Essex, serving customers nationwide</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <div className="p-6 bg-gray-50 rounded-xl flex items-start gap-4">
+              <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <Phone className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <h3 className="font-bold text-gray-900 mb-3">Call Us</h3>
+                <div className="space-y-2">
+                  <div><p className="text-gray-700 font-medium">Spencer</p><a href="tel:07568098951" className="text-cyan-600 hover:text-cyan-700">07568 098951</a></div>
+                  <div><p className="text-gray-700 font-medium">Josh</p><a href="tel:07862058265" className="text-cyan-600 hover:text-cyan-700">07862 058265</a></div>
+                </div>
+                <p className="text-gray-600 text-sm mt-3">Mon–Fri: 8am–6pm</p>
+              </div>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-xl flex items-start gap-4">
+              <div className="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <Mail className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <h3 className="font-bold text-gray-900 mb-3">Email Us</h3>
+                <div className="space-y-2">
+                  <div><p className="text-gray-700 font-medium">Spencer</p><a href="mailto:Spencer@ecosparkltd.co.uk" className="text-cyan-600 hover:text-cyan-700 break-all">Spencer@ecosparkltd.co.uk</a></div>
+                  <div><p className="text-gray-700 font-medium">Josh</p><a href="mailto:Josh@ecosparkltd.co.uk" className="text-cyan-600 hover:text-cyan-700 break-all">Josh@ecosparkltd.co.uk</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-8 md:p-12">
+            <div className="max-w-2xl mx-auto">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Request a Free Quote</h3>
+              <QuoteForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <h3 className="text-2xl font-bold mb-6">Accredited & Certified</h3>
+            <img src="/website_logos.png" alt="MCS, NAPIT, Trustmark, IWA Certifications" className="max-w-2xl w-full h-auto mx-auto" />
+          </div>
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <img src="/logo.jpg" alt="Ecospark Energy Services" className="h-20 w-auto mb-3" />
+              <p className="text-gray-400 text-sm">Your trusted partner for solar and electrical installations.</p>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Services</h4>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li><a href="#services" className="hover:text-cyan-500 transition-colors">Solar Installation</a></li>
+                <li><a href="#services" className="hover:text-cyan-500 transition-colors">Electrical Services</a></li>
+                <li><a href="#services" className="hover:text-cyan-500 transition-colors">EV Chargers</a></li>
+                <li><a href="#services" className="hover:text-cyan-500 transition-colors">Maintenance</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Company</h4>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li><a href="#about" className="hover:text-cyan-500 transition-colors">About Us</a></li>
+                <li><a href="#contact" className="hover:text-cyan-500 transition-colors">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-4">Certifications</h4>
+              <ul className="space-y-2 text-gray-400 text-sm">
+                <li>✓ MCS Certified</li>
+                <li>✓ NAPIT Approved</li>
+                <li>✓ Trustmark Registered</li>
+                <li>✓ IWA Member</li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+            <p>&copy; 2026 Ecospark Energy Services Limited. Registered in England and Wales. All rights reserved.</p>
+            <p className="mt-2">Based in Essex | Nationwide Coverage</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
